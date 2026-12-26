@@ -1,0 +1,33 @@
+{% extends "panel_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Personel" %} – SıraSende{% endblock %}
+{% block content %}
+<h1>{% trans "Personel" %}</h1>
+<div class="with-side">
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>{% trans "Ad soyad" %}</th><th>{% trans "Kullanıcı adı" %}</th><th>{% trans "Rol" %}</th><th>{% trans "Durum" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for member in users %}
+      <tr {% if not member.is_active %}class="off"{% endif %}>
+        <td>{{ member.full_name }}</td><td>{{ member.username }}</td><td>{{ member.get_role_display }}</td>
+        <td>{% if member.is_active %}{% trans "Aktif" %}{% else %}{% trans "Kapalı" %}{% endif %}</td>
+        <td class="actions">
+          <a class="button small quiet" href="{% url 'accounts:staff_password' member.pk %}">{% trans "Yeni parola" %}</a>
+          {% if member != request.user %}
+          <form method="post" action="{% url 'accounts:staff_toggle' member.pk %}">{% csrf_token %}
+            <button class="button small quiet">{% if member.is_active %}{% trans "Kapat" %}{% else %}{% trans "Aç" %}{% endif %}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <section class="box">
+    <h2>{% trans "Yeni hesap" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}{% include "_form.html" %}<button class="button">{% trans "Hesap oluştur" %}</button></form>
+  </section>
+</div>
+{% endblock %}

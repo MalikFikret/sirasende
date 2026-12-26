@@ -1,0 +1,29 @@
+{% extends "panel_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Hesabım" %} – SıraSende{% endblock %}
+{% block content %}
+<h1>{% trans "Hesabım" %}</h1>
+<div class="columns">
+  <section class="box">
+    <h2>{% trans "Bilgilerim" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="profile">
+      {% include "_form.html" with form=profile %}
+      <button class="button">{% trans "Kaydet" %}</button>
+    </form>
+  </section>
+  <section class="box">
+    <h2>{% trans "Parola değiştir" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="password">
+      {% include "_form.html" with form=password %}
+      <button class="button">{% trans "Parolayı değiştir" %}</button>
+    </form>
+  </section>
+</div>
+<section class="box danger">
+  <h2>{% trans "Hesabı sil" %}</h2>
+  <p>{% trans "Adınız, kullanıcı adınız, e-postanız ve parolanız hemen ve kalıcı olarak silinir. Restoranın sipariş kayıtları adınız olmadan kalır." %}</p>
+  <form method="post" action="{% url 'accounts:delete_account' %}">{% csrf_token %}
+    <button class="button red">{% trans "Hesabımı sil" %}</button>
+  </form>
+</section>
+{% endblock %}

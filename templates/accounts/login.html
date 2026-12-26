@@ -1,0 +1,17 @@
+{% extends "document.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Giriş" %} – SıraSende{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/panel.css' %}">{% endblock %}
+{% block body_class %}login{% endblock %}
+{% block body %}
+<main>
+  <h1><img src="{% static 'img/icon.svg' %}" alt="" width="44" height="44"> SıraSende</h1>
+  <p class="lead">{% trans "Restoran paneline giriş yapın." %}</p>
+  {% include "_messages.html" %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "_form.html" %}
+    <button class="button wide">{% trans "Giriş yap" %}</button>
+  </form>
+</main>
+{% endblock %}
