@@ -1,0 +1,19 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "S", "DJ", "C4", "SIM"]
+ignore = ["DJ001"]  # The data dictionary defines nullable text columns.
+
+[tool.ruff.lint.pep8-naming]
+extend-ignore-names = ["User"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+"apps/orders/management/commands/seed_demo.py" = ["S311"]  # Random demo data, not secrets.
+
+[tool.coverage.run]
+source = ["apps"]
+omit = ["*/migrations/*", "*/management/*"]

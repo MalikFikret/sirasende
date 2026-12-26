@@ -1,0 +1,23 @@
+# Local PostgreSQL only. The live system uses the managed database of Render.
+name: sirasende
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: db
+    environment:
+      POSTGRES_DB: sirasende
+      POSTGRES_USER: sirasende
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create .env first}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sirasende"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  db-data:

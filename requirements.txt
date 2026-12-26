@@ -1,0 +1,6 @@
+Django==5.2.20
+django-environ==0.14.0
+gunicorn==27.0.1
+psycopg[binary]==3.3.11
+qrcode==8.3.1
+whitenoise==6.12.0
