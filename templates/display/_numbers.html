@@ -1,0 +1,9 @@
+{% load i18n %}
+<section class="preparing">
+  <h2>{% trans "Hazırlanıyor" %}</h2>
+  <ul>{% for number in preparing %}<li>{{ number }}</li>{% endfor %}</ul>
+</section>
+<section class="ready">
+  <h2>{% trans "Hazır" %}</h2>
+  <ul>{% for number in ready %}<li>{{ number }}</li>{% endfor %}</ul>
+</section>

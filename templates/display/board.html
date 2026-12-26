@@ -1,0 +1,13 @@
+{% extends "document.html" %}
+{% load i18n static %}
+{% block title %}{{ screen.restaurant.name }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/display.css' %}">{% endblock %}
+{% block body_class %}display{% endblock %}
+{% block body %}
+<header><span>{{ screen.restaurant.name }}</span><span id="offline" hidden>{% trans "Bağlantı yok, numaralar güncel olmayabilir" %}</span></header>
+<main id="numbers" hx-get="{% url 'display:numbers' screen.access_key %}" hx-trigger="load, every 5s">{% include "display/_numbers.html" %}</main>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/htmx.min.js' %}"></script>
+<script src="{% static 'js/display.js' %}"></script>
+{% endblock %}
