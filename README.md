@@ -107,7 +107,8 @@ between two restaurants, SQL injection and XSS, rollback after a database error,
 
 `render.yaml` describes the web service and the database for Render. In the Render dashboard choose
 **New > Blueprint**, select this repository, and enter `ALLOWED_HOSTS` (the custom domain),
-`ADMIN_USERNAME`, `ADMIN_PASSWORD` and `DEMO_PASSWORD`. Every push to `main` deploys again.
+`ADMIN_USERNAME`, `ADMIN_PASSWORD` and `DEMO_PASSWORD`. Every push to `main` deploys again. The first
+deployment creates the demo restaurants; without `DEMO_PASSWORD` it creates none.
 
 ## Licences
 
