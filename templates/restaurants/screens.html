@@ -1,0 +1,28 @@
+{% extends "panel_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Ekranlar" %} – SıraSende{% endblock %}
+{% block content %}
+<h1>{% trans "Ekranlar" %}</h1>
+<p class="lead">{% trans "Bağlantıyı restorandaki televizyonda açın. Giriş gerekmez, bu yüzden bağlantıyı paylaşmayın." %}</p>
+<div class="with-side">
+  <div class="stack">
+  {% for row in rows %}
+    <section class="box screen {% if not row.screen.is_active %}off{% endif %}">
+      <h2>{{ row.screen.name }}
+        <small>{% if not row.screen.is_active %}{% trans "Kapalı" %}{% elif row.screen.is_online %}{% trans "Bağlı" %}{% else %}{% trans "Bağlı değil" %}{% endif %}</small></h2>
+      <div class="actions">
+        {% if row.screen.is_active %}<a class="button small" href="{{ row.url }}" target="_blank" rel="noopener">{% trans "Ekranı aç" %}</a>
+        <button class="button small quiet" type="button" data-copy="{{ row.url }}">{% trans "Bağlantıyı kopyala" %}</button>{% endif %}
+        <form method="post" action="{% url 'restaurants:screen_new_key' row.screen.pk %}">{% csrf_token %}<button class="button small quiet">{% trans "Bağlantıyı yenile" %}</button></form>
+        <form method="post" action="{% url 'restaurants:screen_toggle' row.screen.pk %}">{% csrf_token %}<button class="button small quiet">{% if row.screen.is_active %}{% trans "Kapat" %}{% else %}{% trans "Aç" %}{% endif %}</button></form>
+      </div>
+    </section>
+  {% empty %}<p class="empty">{% trans "Henüz ekran yok. İlk ekranı ekleyin." %}</p>
+  {% endfor %}
+  </div>
+  <section class="box">
+    <h2>{% trans "Yeni ekran" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}{% include "_form.html" %}<button class="button">{% trans "Ekran ekle" %}</button></form>
+  </section>
+</div>
+{% endblock %}

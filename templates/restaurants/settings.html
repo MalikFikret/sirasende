@@ -1,0 +1,9 @@
+{% extends "panel_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Ayarlar" %} – SıraSende{% endblock %}
+{% block content %}
+<h1>{% trans "Restoran ayarları" %}</h1>
+<section class="box narrow">
+  <form method="post" novalidate>{% csrf_token %}{% include "_form.html" %}<button class="button">{% trans "Kaydet" %}</button></form>
+</section>
+{% endblock %}
