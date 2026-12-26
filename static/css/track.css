@@ -1,0 +1,26 @@
+.track { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: 20px; text-align: center; background: var(--orange-soft); transition: background-color .4s; }
+.track:has(.status.ready) { background: var(--green); color: #fff; }
+.track:has(.status.completed) { background: var(--grey-soft); }
+.track:has(.status.cancelled) { background: var(--red-soft); }
+.track header { font-size: 1.25rem; font-weight: 700; }
+.track main { display: flex; flex: 1; flex-direction: column; justify-content: center; width: 100%; max-width: 420px; margin: 0 auto; }
+.label { font-size: 1.125rem; }
+.number { font: 700 clamp(8rem, 46vw, 13rem)/.95 var(--digits); }
+.status { margin: 12px 0 28px; padding: 18px; border-radius: 14px; background: #fff; color: var(--ink); }
+.status strong, .status span { display: block; }
+.status strong { font-size: 1.875rem; line-height: 1.2; }
+.status.preparing strong { color: var(--orange); }
+.status.ready strong { color: var(--green); font-size: 2.25rem; }
+.status.cancelled strong { color: var(--red); }
+.alerts { display: grid; gap: 12px; }
+.alerts .button { min-height: 56px; font-size: 1.125rem; }
+.alerts label { display: flex; gap: 10px; align-items: center; justify-content: center; min-height: 44px; }
+.alerts input { width: 22px; height: 22px; }
+.hint, .track footer { color: var(--muted); }
+.track:has(.status.ready) footer { color: #fff; }
+.offline { margin-top: 16px; font-weight: 700; }
+.track footer { font-size: .9375rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .status.ready { animation: ring .5s ease-in-out 3; }
+  @keyframes ring { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+}

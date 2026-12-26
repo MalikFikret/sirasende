@@ -1,0 +1,6 @@
+{% extends "errors/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Sayfa bulunamadı" %}{% endblock %}
+{% block heading %}{% trans "Sayfa bulunamadı" %}{% endblock %}
+{% block text %}{% trans "Adresi kontrol edin." %}{% endblock %}
+{% block action %}<a class="button" href="/">{% trans "Ana sayfa" %}</a>{% endblock %}

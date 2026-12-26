@@ -1,0 +1,6 @@
+{% extends "errors/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Servis geçici olarak kullanılamıyor" %}{% endblock %}
+{% block heading %}{% trans "Servis geçici olarak kullanılamıyor" %}{% endblock %}
+{% block text %}{% trans "Hiçbir değişiklik kaydedilmedi. Birkaç saniye sonra tekrar deneyin." %}{% endblock %}
+{% block action %}<a class="button" href="">{% trans "Tekrar dene" %}</a>{% endblock %}

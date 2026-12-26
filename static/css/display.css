@@ -1,0 +1,12 @@
+.display { display: grid; grid-template-rows: auto 1fr; height: 100vh; overflow: hidden; background: #0e151c; color: #fff; }
+.display header { display: flex; justify-content: space-between; padding: 2vh 2.5vw; font-size: 3.4vh; font-weight: 700; }
+#offline { color: #ffb066; }
+.display main { display: grid; grid-template-columns: 1fr 1.3fr; min-height: 0; }
+.display section { padding: 2vh 2.5vw; min-height: 0; overflow: hidden; }
+.display h2 { font-size: 5.5vh; }
+.display ul { display: flex; flex-wrap: wrap; gap: 1vh 3vw; margin: 2vh 0 0; padding: 0; list-style: none; font: 700 13vh/1.1 var(--digits); }
+.preparing { background: #1a2530; }
+.preparing h2 { color: #ffa24d; }
+.preparing ul { font-size: 10vh; color: #d3dce4; }
+.ready { background: #0c7a4d; }
+.ready ul { font-size: 19vh; line-height: 1; }

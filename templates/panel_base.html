@@ -1,0 +1,36 @@
+{% extends "document.html" %}
+{% load i18n static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/panel.css' %}">{% endblock %}
+{% block body_attrs %}hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a class="brand" href="{% url 'orders:panel' %}">
+    <img src="{% static 'img/icon.svg' %}" alt="" width="28" height="28">
+    <span>{{ request.user.restaurant.name }}</span>
+  </a>
+  {% with here=request.resolver_match.view_name %}
+  <nav aria-label="{% trans 'Ana menü' %}">
+    <a href="{% url 'orders:panel' %}" {% if here == 'orders:panel' %}aria-current="page"{% endif %}>{% trans "Siparişler" %}</a>
+    <a href="{% url 'orders:history' %}" {% if here == 'orders:history' %}aria-current="page"{% endif %}>{% trans "Geçmiş" %}</a>
+    {% if request.user.is_manager %}
+    <a href="{% url 'stats:statistics' %}" {% if here == 'stats:statistics' %}aria-current="page"{% endif %}>{% trans "İstatistik" %}</a>
+    <a href="{% url 'accounts:staff' %}" {% if here == 'accounts:staff' %}aria-current="page"{% endif %}>{% trans "Personel" %}</a>
+    <a href="{% url 'restaurants:screens' %}" {% if here == 'restaurants:screens' %}aria-current="page"{% endif %}>{% trans "Ekranlar" %}</a>
+    <a href="{% url 'restaurants:settings' %}" {% if here == 'restaurants:settings' %}aria-current="page"{% endif %}>{% trans "Ayarlar" %}</a>
+    {% endif %}
+    <a class="me" href="{% url 'accounts:account' %}" {% if here == 'accounts:account' %}aria-current="page"{% endif %}>{{ request.user.full_name }}</a>
+  </nav>
+  {% endwith %}
+  <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="link">{% trans "Çıkış" %}</button></form>
+</header>
+<main>
+  {% include "_messages.html" %}
+  {% block content %}{% endblock %}
+</main>
+<div id="toast" class="toast" role="alert" hidden></div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/htmx.min.js' %}"></script>
+<script src="{% static 'js/panel.js' %}"></script>
+{% block page_scripts %}{% endblock %}
+{% endblock %}

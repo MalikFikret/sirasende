@@ -1,0 +1,5 @@
+{% extends "document.html" %}
+{% load static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/panel.css' %}">{% endblock %}
+{% block body_class %}login notice{% endblock %}
+{% block body %}<main><h1>{% block heading %}{% endblock %}</h1><p class="lead">{% block text %}{% endblock %}</p>{% block action %}{% endblock %}</main>{% endblock %}
