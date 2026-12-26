@@ -1,0 +1,25 @@
+{% extends "document.html" %}
+{% load i18n static %}
+{% block title %}{{ order.order_number }} – {{ order.restaurant.name }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/track.css' %}">{% endblock %}
+{% block body_class %}track{% endblock %}
+{% block body %}
+<header>{{ order.restaurant.name }}</header>
+<main>
+  <p class="label">{% trans "Sipariş numaranız" %}</p>
+  <p class="number">{{ order.order_number }}</p>
+  {% include "tracking/_status.html" %}
+  <section id="alerts" class="alerts" hidden data-ready-title="{% trans 'Siparişiniz hazır!' %}">
+    <button type="button" id="enable-alerts" class="button">{% trans "Sesli uyarıyı aç" %}</button>
+    <p id="alerts-on" hidden>{% trans "Uyarı açık. Siparişiniz hazır olunca telefonunuz ses çıkaracak." %}</p>
+    <label id="keep-awake-row" hidden><input type="checkbox" id="keep-awake"> {% trans "Beklerken ekranım kapanmasın" %}</label>
+    <p class="hint">{% trans "Bu sayfayı kapatmayın." %}</p>
+  </section>
+  <p id="offline" class="offline" role="status" hidden>{% trans "Bağlantı bekleniyor…" %}</p>
+</main>
+<footer>{% trans "Adınızı, telefonunuzu veya başka bir bilginizi istemiyoruz." %}</footer>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/htmx.min.js' %}"></script>
+<script src="{% static 'js/track.js' %}"></script>
+{% endblock %}
