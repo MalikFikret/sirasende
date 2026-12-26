@@ -1,0 +1,36 @@
+# Render Blueprint: one web service and one managed PostgreSQL database.
+databases:
+  - name: sirasende-db
+    plan: free # Expires 30 days after creation.
+    region: frankfurt
+    databaseName: sirasende
+    user: sirasende
+
+services:
+  - type: web
+    name: sirasende
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: bash scripts/build.sh
+    startCommand: gunicorn config.wsgi:application --workers 2 --threads 4 --timeout 30
+    healthCheckPath: /healthz/
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sirasende-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: HTTPS_ONLY
+        value: "True"
+      - key: ALLOWED_HOSTS # The custom domain, for example: sirasende.example,www.sirasende.example
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
