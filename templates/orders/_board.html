@@ -1,0 +1,11 @@
+{% load i18n %}
+<div class="board">
+  <section class="lane preparing">
+    <h2>{% trans "Hazırlanıyor" %} <span>{{ preparing|length }}</span></h2>
+    <div class="cards">{% for order in preparing %}{% include "orders/_card.html" %}{% empty %}<p class="empty">{% trans "Bekleyen sipariş yok." %}</p>{% endfor %}</div>
+  </section>
+  <section class="lane ready">
+    <h2>{% trans "Hazır" %} <span>{{ ready|length }}</span></h2>
+    <div class="cards">{% for order in ready %}{% include "orders/_card.html" %}{% empty %}<p class="empty">{% trans "Teslim bekleyen sipariş yok." %}</p>{% endfor %}</div>
+  </section>
+</div>

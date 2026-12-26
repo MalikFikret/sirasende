@@ -1,0 +1,38 @@
+{% extends "panel_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Geçmiş" %} – SıraSende{% endblock %}
+{% block content %}
+<h1>{% trans "Sipariş geçmişi" %}</h1>
+<form class="search" method="get" novalidate>
+  <div class="field">{{ form.q.label_tag }}{{ form.q }}{{ form.q.errors }}</div>
+  <div class="field">{{ form.date.label_tag }}{{ form.date }}{{ form.date.errors }}</div>
+  <button class="button">{% trans "Ara" %}</button>
+</form>
+{% if q %}<p class="lead">{% blocktrans with count=page.paginator.count %}Aranan: <code>{{ q }}</code> — {{ count }} sonuç{% endblocktrans %}</p>{% endif %}
+{% if page.object_list %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>{% trans "Numara" %}</th><th>{% trans "Tarih" %}</th><th>{% trans "Durum" %}</th><th>{% trans "Not" %}</th><th>{% trans "Durum geçmişi" %}</th></tr></thead>
+  <tbody>
+  {% for order in page %}
+    <tr>
+      <td class="num">{{ order.order_number }}</td>
+      <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+      <td><span class="badge {{ order.status|lower }}">{{ order.get_status_display }}</span></td>
+      <td class="note">{{ order.note|default:"–" }}</td>
+      <td><details><summary>{% blocktrans with count=order.history.all|length %}{{ count }} kayıt{% endblocktrans %}</summary>
+        <ol>{% for step in order.history.all %}<li>{{ step.changed_at|date:"H:i:s" }} {{ step.get_to_status_display }} – {{ step.changed_by.full_name|default:_("Silinmiş hesap") }}</li>{% endfor %}</ol></details></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if page.paginator.num_pages > 1 %}
+<nav class="pages" aria-label="{% trans 'Sayfalar' %}">
+  {% if page.has_previous %}<a class="button small quiet" href="{% querystring page=page.previous_page_number %}">{% trans "Önceki" %}</a>{% endif %}
+  <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="button small quiet" href="{% querystring page=page.next_page_number %}">{% trans "Sonraki" %}</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}<p class="empty">{% trans "Bu aramaya uyan sipariş yok." %}</p>{% endif %}
+{% endblock %}

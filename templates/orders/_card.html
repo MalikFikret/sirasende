@@ -1,0 +1,18 @@
+{% load i18n %}
+<article class="card {% if order.is_delayed %}delayed{% endif %}" id="order-{{ order.pk }}">
+  <div class="number">{{ order.order_number }}</div>
+  <div class="info">
+    <p class="wait">{% blocktrans with minutes=order.waiting_minutes %}{{ minutes }} dk{% endblocktrans %}{% if order.is_delayed %} · <strong>{% trans "Gecikti" %}</strong>{% endif %}</p>
+    {% if order.note %}<p class="note">{{ order.note }}</p>{% endif %}
+  </div>
+  <div class="actions" hx-target="#board" hx-sync="#board:replace">
+    {% if order.status == "PREPARING" %}
+    <button class="button green" hx-post="{% url 'orders:status' order.pk %}" name="status" value="READY">{% trans "Hazır" %}</button>
+    {% else %}
+    <button class="button" hx-post="{% url 'orders:status' order.pk %}" name="status" value="COMPLETED">{% trans "Teslim et" %}</button>
+    {% if order.can_undo %}<button class="button quiet" hx-post="{% url 'orders:status' order.pk %}" name="status" value="PREPARING">{% trans "Geri al" %}</button>{% endif %}
+    {% endif %}
+    <button class="button quiet" hx-get="{% url 'orders:ticket' order.pk %}" hx-target="#ticket-body">QR</button>
+    <button class="button quiet" hx-post="{% url 'orders:status' order.pk %}" name="status" value="CANCELLED" hx-confirm="{% blocktrans with number=order.order_number %}{{ number }} numaralı sipariş iptal edilsin mi?{% endblocktrans %}">{% trans "İptal" %}</button>
+  </div>
+</article>

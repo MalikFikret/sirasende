@@ -1,0 +1,13 @@
+{% extends "panel_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Siparişler" %} – SıraSende{% endblock %}
+{% block content %}
+<h1 class="sr-only">{% trans "Aktif siparişler" %}</h1>
+<form class="new-order" hx-post="{% url 'orders:new' %}" hx-target="#ticket-body" hx-disabled-elt="find button">
+  <button class="button big">{% trans "Yeni sipariş" %}</button>
+  <label class="sr-only" for="note">{% trans "Not" %}</label>
+  <input id="note" name="note" maxlength="200" autocomplete="off" placeholder="{% trans 'Not (isteğe bağlı, müşteri görmez)' %}">
+</form>
+<div id="board" hx-get="{% url 'orders:active' %}" hx-trigger="load, every 5s, ordersChanged from:body" hx-sync="this:drop"></div>
+<dialog id="ticket" aria-label="{% trans 'Sipariş fişi' %}"><div id="ticket-body"></div></dialog>
+{% endblock %}

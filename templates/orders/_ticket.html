@@ -1,0 +1,19 @@
+{% load i18n %}
+<div class="receipt">
+  <p class="place">{{ request.user.restaurant.name }}</p>
+  <p class="label">{% trans "Sipariş numaranız" %}</p>
+  <p class="number">{{ order.order_number }}</p>
+  <img class="qr" src="{{ qr }}" alt="{% trans 'Sipariş takip QR kodu' %}">
+  <p class="hint">{% trans "Kodu telefonunuzla okutun, siparişiniz hazır olunca haber verelim." %}</p>
+  <p class="date">{{ order.created_at|date:"d.m.Y H:i" }}</p>
+</div>
+<div class="ticket-tools">
+  <fieldset>
+    <legend>{% trans "Fiş genişliği" %}</legend>
+    <label><input type="radio" name="paper" value="80" checked> 80 mm</label>
+    <label><input type="radio" name="paper" value="58"> 58 mm</label>
+  </fieldset>
+  <button class="button" type="button" data-print>{% trans "Yazdır" %}</button>
+  <a class="button quiet" href="{{ url }}" target="_blank" rel="noopener">{% trans "Müşteri sayfası" %}</a>
+  <button class="button quiet" type="button" data-close>{% trans "Kapat" %}</button>
+</div>
