@@ -135,6 +135,25 @@ class RestaurantTests(PanelTestCase):
         self.assertRedirects(boss.get("/panel/"), "/login/")
         self.assertContains(boss.post("/login/", login), "kapatılmış")
 
+    def test_administrator_adds_a_manager_to_a_restaurant_without_users(self):
+        self.restaurant.users.all().delete()
+        self.client.force_login(User.objects.create_superuser("root", PASSWORD, full_name="Root"))
+        url = "/admin/accounts/user/add/"
+        data = {"full_name": "Boss", "username": "boss", "email": "", "role": "MANAGER"}
+        data |= {"password1": PASSWORD, "password2": PASSWORD}
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.client.post(url, data)  # No restaurant.
+        self.client.post(
+            url, data | {"restaurant": self.restaurant.pk, "password1": "1234", "password2": "1234"}
+        )
+        self.assertFalse(User.objects.filter(username="boss").exists())
+        self.client.post(url, data | {"restaurant": self.restaurant.pk})
+        boss = User.objects.get(username="boss")
+        self.assertEqual((boss.restaurant, boss.is_manager), (self.restaurant, True))
+        self.assertFalse(boss.is_superuser)
+        login = {"username": "boss", "password": PASSWORD}
+        self.assertRedirects(Client().post("/login/", login), "/panel/")
+
     def test_administrator_is_sent_to_the_admin(self):
         admin = User.objects.create_superuser("root", PASSWORD, full_name="Root")
         self.client.force_login(admin)

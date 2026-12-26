@@ -51,6 +51,22 @@ class StaffForm(BaseUserCreationForm):
         return self.cleaned_data["email"] or None
 
 
+class AdminUserForm(StaffForm):
+    """New account made by the platform administrator, for any restaurant.
+
+    Needed when a restaurant has no manager left, for example after the last
+    user deleted the account.
+    """
+
+    class Meta(StaffForm.Meta):
+        fields = ["restaurant", *StaffForm.Meta.fields]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["restaurant"].required = True
+        self.fields["role"].initial = User.Role.MANAGER
+
+
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = User

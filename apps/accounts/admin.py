@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.models import Group
 
+from .forms import AdminUserForm
 from .models import User
 
 admin.site.unregister(Group)  # Roles are a field of User; groups are not used.
@@ -17,8 +18,18 @@ class UserAdmin(admin.ModelAdmin):
     readonly_fields = ["username", "restaurant"]
     actions = None
 
-    def has_add_permission(self, request):
-        return False  # Managers are created with their restaurant, staff by managers.
+    def get_form(self, request, obj=None, **kwargs):
+        if obj is None:
+            kwargs["form"] = AdminUserForm
+        return super().get_form(request, obj, **kwargs)
+
+    def get_fields(self, request, obj=None):
+        if obj is None:
+            return [*AdminUserForm.Meta.fields, "password1", "password2"]
+        return self.fields
+
+    def get_readonly_fields(self, request, obj=None):
+        return [] if obj is None else self.readonly_fields
 
     def has_delete_permission(self, request, obj=None):
         return False
