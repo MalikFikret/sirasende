@@ -1,0 +1,44 @@
+{% extends "panel_base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "İstatistik" %} – SıraSende{% endblock %}
+{% block content %}
+<h1>{% trans "İstatistik" %}</h1>
+<form class="search period" method="get" novalidate>
+  <div class="field"><label for="period">{% trans "Dönem" %}</label>
+    <select id="period" name="period">{% for value, label in form.fields.period.choices %}<option value="{{ value }}" {% if value == selected %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <div class="field custom"><label for="start">{% trans "Başlangıç" %}</label><input id="start" type="date" name="start" value="{{ form.data.start|default:'' }}"></div>
+  <div class="field custom"><label for="end">{% trans "Bitiş" %}</label><input id="end" type="date" name="end" value="{{ form.data.end|default:'' }}"></div>
+  <button class="button">{% trans "Göster" %}</button>
+</form>
+{% if form.errors %}
+  <div class="message error" role="alert">{% for errors in form.errors.values %}{{ errors }}{% endfor %}</div>
+{% elif not counts.total %}
+  <p class="empty">{% trans "Bu dönemde sipariş yok." %}</p>
+{% else %}
+<p class="lead">{{ start|date:"d.m.Y" }} – {{ end|date:"d.m.Y" }}</p>
+<dl class="figures">
+  <div><dt>{% trans "Sipariş" %}</dt><dd>{{ counts.total }}</dd></div>
+  <div><dt>{% trans "Teslim edilen" %}</dt><dd>{{ counts.completed }}</dd></div>
+  <div><dt>{% trans "İptal edilen" %}</dt><dd>{{ counts.cancelled }}</dd></div>
+  <div><dt>{% trans "Ortalama hazırlama" %}</dt><dd>{% if avg_prep is None %}–{% else %}{{ avg_prep }} <small>{% trans "dk" %}</small>{% endif %}</dd></div>
+</dl>
+<section class="box">
+  <h2>{% trans "Saatlere göre sipariş sayısı" %}</h2>
+  <div class="chart"><canvas id="hours-chart" role="img" aria-label="{% trans 'Saatlere göre sipariş sayısı' %}"></canvas></div>
+  {{ hours|json_script:"hours-data" }}
+</section>
+<section class="box">
+  <h2>{% blocktrans with limit=request.user.restaurant.delay_threshold_min %}Geciken siparişler ({{ limit }} dakikadan uzun){% endblocktrans %}</h2>
+  {% if delayed %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{% trans "Numara" %}</th><th>{% trans "Tarih" %}</th><th>{% trans "Hazırlama süresi" %}</th></tr></thead>
+    <tbody>{% for order in delayed %}<tr><td class="num">{{ order.order_number }}</td><td>{{ order.created_at|date:"d.m.Y H:i" }}</td><td>{{ order.waiting_minutes }} {% trans "dk" %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="empty">{% trans "Geciken sipariş yok." %}</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}
+{% block page_scripts %}
+<script src="{% static 'vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/stats.js' %}"></script>
+{% endblock %}
