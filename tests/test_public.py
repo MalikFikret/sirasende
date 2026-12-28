@@ -24,11 +24,13 @@ class TrackingTests(PanelTestCase):
         self.assertNotContains(response, "internal note")
         self.assertNotContains(response, self.staff.full_name)
 
-    def test_polling_continues_only_while_preparing(self):
-        response = self.customer.get(self.status)
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "every 4s")
-        self.order.change_status(OrderStatus.READY, self.staff)
+    def test_polling_continues_until_the_order_is_closed(self):
+        # Ready is not final: the staff can undo it, and the phone must follow.
+        for status in [None, OrderStatus.READY, OrderStatus.PREPARING, OrderStatus.READY]:
+            if status:
+                self.order.change_status(status, self.staff)
+            self.assertContains(self.customer.get(self.status), "every 4s")  # Also checks 200.
+        self.order.change_status(OrderStatus.COMPLETED, self.staff)
         response = self.customer.get(self.status)
         self.assertEqual(response.status_code, 286)  # HTMX: stop polling
         self.assertNotIn("hx-get", response.content.decode())

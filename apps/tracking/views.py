@@ -6,7 +6,7 @@ from django.template.loader import render_to_string
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
-from apps.orders.models import Order, OrderStatus
+from apps.orders.models import Order
 
 STOP_POLLING = 286  # HTMX stops polling when it receives this status code.
 
@@ -37,7 +37,8 @@ def order_status(request, token):
     order = _find(token)
     if order is None:
         return _not_found()
-    finished = order.is_expired or order.status != OrderStatus.PREPARING
+    # A ready order can still go back to preparing (undo), so only a closed order is final.
+    finished = order.is_expired or not order.is_active
     return render(
         request,
         "tracking/_status.html",

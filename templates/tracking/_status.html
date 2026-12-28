@@ -1,6 +1,6 @@
 {% load i18n %}
 <div id="order-status" class="status {{ order.status|lower }}" data-status="{{ order.status }}" role="status"
-  {% if order.status == "PREPARING" %}hx-get="{% url 'tracking:status' order.tracking_token %}" hx-trigger="every 4s" hx-swap="outerHTML"{% endif %}>
+  {% if order.is_active %}hx-get="{% url 'tracking:status' order.tracking_token %}" hx-trigger="every 4s" hx-swap="outerHTML"{% endif %}>
   {% if order.status == "PREPARING" %}
     <strong>{% trans "Hazırlanıyor" %}</strong>
     <span>{% if order.waiting_minutes %}{% blocktrans with minutes=order.waiting_minutes %}{{ minutes }} dakikadır bekliyorsunuz{% endblocktrans %}{% else %}{% trans "Siparişiniz az önce alındı" %}{% endif %}</span>

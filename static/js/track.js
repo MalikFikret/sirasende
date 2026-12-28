@@ -8,6 +8,8 @@
   let wakeLock = null;
 
   const status = () => document.getElementById("order-status").dataset.status;
+  const waitingTitle = document.title;
+  let shown = status(); // The status that the customer saw last.
 
   // Three double beeps, made by the browser itself (no sound file to load).
   function ring() {
@@ -54,24 +56,26 @@
     });
   }
 
-  function update(changed) {
-    alerts.hidden = status() !== "PREPARING";
-    if (status() === "READY") {
-      document.title = alerts.dataset.readyTitle;
-      if (changed) {
-        ring();
-        if (audio && navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 800]);
-      }
+  function update() {
+    const current = status();
+    const changed = current !== shown; // The page keeps polling, so ring only once.
+    shown = current;
+    alerts.hidden = current !== "PREPARING";
+    document.title = current === "READY" ? alerts.dataset.readyTitle : waitingTitle;
+    if (current === "READY" && changed) {
+      ring();
+      if (audio && navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 800]);
     }
     if (alerts.hidden && wakeLock) wakeLock.release();
+    if (current === "PREPARING" && changed && keepAwake.checked) requestWakeLock();
   }
 
   document.body.addEventListener("htmx:afterSettle", () => {
     offline.hidden = true;
-    update(true);
+    update();
   });
   for (const name of ["htmx:sendError", "htmx:responseError"]) {
     document.body.addEventListener(name, () => { offline.hidden = false; });
   }
-  update(false);
+  update();
 })();
